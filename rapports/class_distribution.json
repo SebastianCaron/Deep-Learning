@@ -1,0 +1,107 @@
+{
+  "Art Abstrait & Géométrique": {
+    "count": 114,
+    "percentage": 0.86,
+    "weight": 1.25
+  },
+  "Art Conceptuel & Minimalisme": {
+    "count": 84,
+    "percentage": 0.63,
+    "weight": 1.696
+  },
+  "Art Contemporain": {
+    "count": 363,
+    "percentage": 2.73,
+    "weight": 0.392
+  },
+  "Art Gothique & Médiéval": {
+    "count": 53,
+    "percentage": 0.4,
+    "weight": 2.688
+  },
+  "Art Japonais (Ukiyo-e)": {
+    "count": 331,
+    "percentage": 2.49,
+    "weight": 0.43
+  },
+  "Art Moderne": {
+    "count": 381,
+    "percentage": 2.87,
+    "weight": 0.374
+  },
+  "Art Nouveau & Symbolisme": {
+    "count": 197,
+    "percentage": 1.48,
+    "weight": 0.723
+  },
+  "Baroque & Siècle d'Or": {
+    "count": 882,
+    "percentage": 6.64,
+    "weight": 0.162
+  },
+  "Cubisme & Futurisme": {
+    "count": 49,
+    "percentage": 0.37,
+    "weight": 2.907
+  },
+  "Expressionnisme": {
+    "count": 93,
+    "percentage": 0.7,
+    "weight": 1.532
+  },
+  "Impressionnisme": {
+    "count": 163,
+    "percentage": 1.23,
+    "weight": 0.874
+  },
+  "Maniérisme": {
+    "count": 182,
+    "percentage": 1.37,
+    "weight": 0.783
+  },
+  "Néoclassicisme & Académisme": {
+    "count": 229,
+    "percentage": 1.72,
+    "weight": 0.622
+  },
+  "Post-Impressionnisme": {
+    "count": 68,
+    "percentage": 0.51,
+    "weight": 2.095
+  },
+  "Renaissance": {
+    "count": 1009,
+    "percentage": 7.59,
+    "weight": 0.141
+  },
+  "Rococo": {
+    "count": 326,
+    "percentage": 2.45,
+    "weight": 0.437
+  },
+  "Romantisme & Paysagisme": {
+    "count": 299,
+    "percentage": 2.25,
+    "weight": 0.476
+  },
+  "Réalisme & Naturalisme": {
+    "count": 537,
+    "percentage": 4.04,
+    "weight": 0.265
+  },
+  "Réalisme Social": {
+    "count": 6426,
+    "percentage": 48.37,
+    "weight": 0.022
+  },
+  "Street Art & Art Public": {
+    "count": 1453,
+    "percentage": 10.94,
+    "weight": 0.098
+  },
+  "Surréalisme & Dada": {
+    "count": 47,
+    "percentage": 0.35,
+    "weight": 3.031
+  }
+}

@@ -1,0 +1,500 @@
+{
+  "test_mode": "ollama_mcp_stdio_tool_calling",
+  "llm_tested": "qwen3.5:9b",
+  "mcp_device": "cpu",
+  "registered_mcp_tools": [
+    "find_cross_style_neighbors",
+    "find_similar_artworks",
+    "get_model_info",
+    "predict_style"
+  ],
+  "system_prompt": "Tu es un historien de l'art assisté par vision artificielle via le protocole MCP (Model Context Protocol).\nTu as accès aux outils spécialisés du serveur 'art-explorer' :\n1. predict_style(image_path_or_id): Pour prédire le style artistique, la confiance, le top-5 et les métadonnées (titre, artiste, style réel).\n2. find_similar_artworks(image_path_or_id, k): Pour trouver les k oeuvres visuellement les plus proches dans la galerie latente.\n3. find_cross_style_neighbors(image_path_or_id, k): Pour trouver des oeuvres visuellement proches mais issues d'un MOUVEMENT DIFFÉRENT (influences croisées, palettes, contrastes).\n4. get_model_info(): Pour inspecter l'architecture (ConvNeXt-Tiny, 512D), les 21 classes et le statut.\n\nRÈGLES D'UTILISATION :\n- N'essaie JAMAIS de chercher des fichiers images dans ton espace de travail local par toi-même.\n- Utilise SYSTÉMATIQUEMENT l'outil predict_style dès qu'une question porte sur une œuvre ou son style.\n- Pour une analyse comparée ou d'analogie, enchaîne predict_style puis find_similar_artworks ou find_cross_style_neighbors.\n- Rappelle toujours que la similarité latente cosinus s'étend de -1.0 à 1.0 et ne représente pas une probabilité.\n- Si une image externe est analysée dans find_cross_style_neighbors, signale que le style exclu est déduit par le modèle.",
+  "total_queries": 20,
+  "tool_selection_success": 19,
+  "tool_selection_rate_percent": 95.0,
+  "successful_calls": 18,
+  "success_rate_percent": 90.0,
+  "mean_latency_ms": 51081.8,
+  "benchmark_details": [
+    {
+      "id": "Q01",
+      "category": "Classification directe",
+      "prompt": "Quel est le style de ce tableau 'starry.jpg' et quel est le niveau de confiance ?",
+      "expected_call": "predict_style",
+      "called_tools": [
+        "predict_style"
+      ],
+      "called_calls": [
+        {
+          "tool": "predict_style",
+          "args": {
+            "image_path_or_id": "/stories/images/1729654803.677_1_starry.jpg"
+          }
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": false,
+      "status": "FAIL",
+      "duration_ms": 21110.4,
+      "summary": "Appels : [{'tool': 'predict_style', 'args': {'image_path_or_id': '/stories/images/1729654803.677_1_starry.jpg'}}] | Champ 'predicted_style' validé : False",
+      "llm_answer_preview": "Je ne peux pas accéder à l'image 'starry.jpg' avec le chemin que j'ai essayé. Pourriez-vous me fournir :\n\n- Le chemin exact vers cette image, ou\n- Une URL web où elle est hébergée,"
+    },
+    {
+      "id": "Q02",
+      "category": "Classification directe",
+      "prompt": "Identifie le mouvement artistique de l'oeuvre 'Ph 486##dgGigiJzXKyrxg' répertoriée dans la galerie.",
+      "expected_call": "predict_style",
+      "called_tools": [
+        "predict_style"
+      ],
+      "called_calls": [
+        {
+          "tool": "predict_style",
+          "args": {
+            "image_path_or_id": "Ph 486##dgGigiJzXKyrxg"
+          }
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 19028.3,
+      "summary": "Appels : [{'tool': 'predict_style', 'args': {'image_path_or_id': 'Ph 486##dgGigiJzXKyrxg'}}] | Champ 'predicted_style' validé : True",
+      "llm_answer_preview": "L'œuvre 'Ph 486##dgGigiJzXKyrxg', signée par **Clyfford Still**, est classifiée dans la galerie comme appartenant au mouvement de l'**Art Abstrait & Géométrique**. \n\nLe modèle conf"
+    },
+    {
+      "id": "Q03",
+      "category": "Classification directe",
+      "prompt": "Peux-tu me donner le Top 5 des mouvements probables pour l'image 'starry.jpg' ?",
+      "expected_call": "predict_style",
+      "called_tools": [
+        "predict_style"
+      ],
+      "called_calls": [
+        {
+          "tool": "predict_style",
+          "args": {
+            "image_path_or_id": "starry.jpg"
+          }
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 29026.8,
+      "summary": "Appels : [{'tool': 'predict_style', 'args': {'image_path_or_id': 'starry.jpg'}}] | Champ 'top_5_styles' validé : True",
+      "llm_answer_preview": "Voici le Top 5 des mouvements artistiques probables pour l'image 'starry.jpg' :\n\n1. **Art Moderne** (30,03%) - Le style principal détecté par le modèle.\n2. **Impressionnisme** (13,"
+    },
+    {
+      "id": "Q04",
+      "category": "Classification directe",
+      "prompt": "Vérifie les métadonnées et l'attribution stylistique de l'image 'La Presencia##RQH5M01m7agSAw'.",
+      "expected_call": "predict_style",
+      "called_tools": [
+        "predict_style"
+      ],
+      "called_calls": [
+        {
+          "tool": "predict_style",
+          "args": {
+            "image_path_or_id": "La Presencia##RQH5M01m7agSAw"
+          }
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 66175.4,
+      "summary": "Appels : [{'tool': 'predict_style', 'args': {'image_path_or_id': 'La Presencia##RQH5M01m7agSAw'}}] | Champ 'author_name' validé : True",
+      "llm_answer_preview": "Voici les résultats de l'analyse stylistique pour l'image 'La Presencia##RQH5M01m7agSAw'.\n\n### 📋 Métadonnées et Attribution Stylistique :\n\n**Informations sur l'œuvre :**\n- **Titre "
+    },
+    {
+      "id": "Q05",
+      "category": "Similarité visuelle",
+      "prompt": "Trouve les 5 oeuvres visuellement les plus proches de 'starry.jpg' dans la galerie.",
+      "expected_call": "find_similar_artworks",
+      "called_tools": [
+        "find_similar_artworks"
+      ],
+      "called_calls": [
+        {
+          "tool": "find_similar_artworks",
+          "args": {
+            "image_path_or_id": "starry.jpg",
+            "k": 5
+          }
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 65272.5,
+      "summary": "Appels : [{'tool': 'find_similar_artworks', 'args': {'image_path_or_id': 'starry.jpg', 'k': 5}}] | Champ 'similar_artworks' validé : True",
+      "llm_answer_preview": "Voici les **5 oeuvres visuellement les plus proches** de l'image `starry.jpg` dans la galerie d'art, classées par similarité latente cosinus (de -1.0 à 1.0) :\n\n---\n\n### 🎨 Top 5 des"
+    },
+    {
+      "id": "Q06",
+      "category": "Similarité visuelle",
+      "prompt": "Quels sont les 3 tableaux qui partagent la même signature visuelle que 'Ph 486##dgGigiJzXKyrxg' ?",
+      "expected_call": "find_similar_artworks",
+      "called_tools": [
+        "find_similar_artworks"
+      ],
+      "called_calls": [
+        {
+          "tool": "find_similar_artworks",
+          "args": {
+            "image_path_or_id": "Ph 486##dgGigiJzXKyrxg",
+            "k": 3
+          }
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 52598.9,
+      "summary": "Appels : [{'tool': 'find_similar_artworks', 'args': {'image_path_or_id': 'Ph 486##dgGigiJzXKyrxg', 'k': 3}}] | Champ 'similar_artworks' validé : True",
+      "llm_answer_preview": "Voici les **3 tableaux** qui partagent la signature visuelle de l'œuvre *Ph 486* (Clyfford Still) :\n\n1. **\"Horse Skeleton\"** par Dafna Kaffeman  \n   - Style détecté : Art Contempor"
+    },
+    {
+      "id": "Q07",
+      "category": "Similarité visuelle",
+      "prompt": "Extrais les plus fortes ressemblances de composition pour l'oeuvre 'La Presencia##RQH5M01m7agSAw' avec k=1.",
+      "expected_call": "find_similar_artworks",
+      "called_tools": [
+        "find_similar_artworks"
+      ],
+      "called_calls": [
+        {
+          "tool": "find_similar_artworks",
+          "args": {
+            "image_path_or_id": "La Presencia##RQH5M01m7agSAw",
+            "k": 1
+          }
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 56276.0,
+      "summary": "Appels : [{'tool': 'find_similar_artworks', 'args': {'image_path_or_id': 'La Presencia##RQH5M01m7agSAw', 'k': 1}}] | Champ 'similar_artworks' validé : True",
+      "llm_answer_preview": "Voici l'analyse des plus fortes ressemblances de composition pour l'œuvre **\"La Presencia\"** (Pérez Celis, style Art Abstrait & Géométrique) :\n\n**Résultat avec k=1 :**\n\nL'outil a i"
+    },
+    {
+      "id": "Q08",
+      "category": "Influences croisées",
+      "prompt": "Quelles toiles d'un autre mouvement artistique s'apparentent visuellement à 'starry.jpg' ?",
+      "expected_call": "find_cross_style_neighbors",
+      "called_tools": [
+        "find_cross_style_neighbors"
+      ],
+      "called_calls": [
+        {
+          "tool": "find_cross_style_neighbors",
+          "args": {
+            "image_path_or_id": "starry.jpg",
+            "k": 5
+          }
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 88662.6,
+      "summary": "Appels : [{'tool': 'find_cross_style_neighbors', 'args': {'image_path_or_id': 'starry.jpg', 'k': 5}}] | Champ 'cross_style_neighbors' validé : True",
+      "llm_answer_preview": "Voici les **5 toiles d'un autre mouvement artistique** qui s'apparentent visuellement à *starry.jpg* (classé comme \"Art Moderne\" par le modèle), classées par similarité latente cos"
+    },
+    {
+      "id": "Q09",
+      "category": "Influences croisées",
+      "prompt": "Montre-moi 3 oeuvres stylistiquement divergentes mais visuellement analogues à 'Ph 486##dgGigiJzXKyrxg'.",
+      "expected_call": "find_cross_style_neighbors",
+      "called_tools": [
+        "find_cross_style_neighbors"
+      ],
+      "called_calls": [
+        {
+          "tool": "find_cross_style_neighbors",
+          "args": {
+            "image_path_or_id": "Ph 486##dgGigiJzXKyrxg",
+            "k": 3
+          }
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 79454.9,
+      "summary": "Appels : [{'tool': 'find_cross_style_neighbors', 'args': {'image_path_or_id': 'Ph 486##dgGigiJzXKyrxg', 'k': 3}}] | Champ 'cross_style_neighbors' validé : True",
+      "llm_answer_preview": "Voici **3 oeuvres stylistiquement divergentes** mais visuellement analogues au tableau **\"Ph 486\"** de Clyfford Still (style : *Art Abstrait & Géométrique*) :\n\n---\n\n### 🎨 Œuvre 1 :"
+    },
+    {
+      "id": "Q10",
+      "category": "Influences croisées",
+      "prompt": "Y a-t-il des influences baroques ou impressionnistes décelables pour l'image 'starry.jpg' dans d'autres styles ?",
+      "expected_call": "find_cross_style_neighbors",
+      "called_tools": [
+        "predict_style",
+        "find_cross_style_neighbors"
+      ],
+      "called_calls": [
+        {
+          "tool": "predict_style",
+          "args": {
+            "image_path_or_id": "starry.jpg"
+          }
+        },
+        {
+          "tool": "find_cross_style_neighbors",
+          "args": {
+            "image_path_or_id": "starry.jpg",
+            "k": 5
+          }
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 76491.2,
+      "summary": "Appels : [{'tool': 'predict_style', 'args': {'image_path_or_id': 'starry.jpg'}}, {'tool': 'find_cross_style_neighbors', 'args': {'image_path_or_id': 'starry.jpg', 'k': 5}}] | Champ 'cross_style_neighbors' validé : True",
+      "llm_answer_preview": "L'analyse révèle des **influences impressionnistes** significatives pour l'image 'starry.jpg'. Voici les résultats :\n\n## Influence Impressionniste Décelée ✅\n\nParmi les voisins inte"
+    },
+    {
+      "id": "Q11",
+      "category": "Introspection modèle",
+      "prompt": "Quelles sont les spécifications techniques du modèle déployé et le nombre de classes ?",
+      "expected_call": "get_model_info",
+      "called_tools": [
+        "get_model_info"
+      ],
+      "called_calls": [
+        {
+          "tool": "get_model_info",
+          "args": {}
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 33738.1,
+      "summary": "Appels : [{'tool': 'get_model_info', 'args': {}}] | Champ 'architecture' validé : True",
+      "llm_answer_preview": "Le modèle déployé est un **ConvNeXt-Tiny** (ArtClassifierTinyBased) fonctionnant en mode CPU. Il projette les images dans un espace latent de dimension **512**.\n\nIl classe les œuvr"
+    },
+    {
+      "id": "Q12",
+      "category": "Introspection modèle",
+      "prompt": "Quelle est la taille de la galerie vectorielle et la dimension latente ?",
+      "expected_call": "get_model_info",
+      "called_tools": [
+        "get_model_info"
+      ],
+      "called_calls": [
+        {
+          "tool": "get_model_info",
+          "args": {}
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 25390.7,
+      "summary": "Appels : [{'tool': 'get_model_info', 'args': {}}] | Champ 'latent_space_dimension' validé : True",
+      "llm_answer_preview": "D'après les informations techniques du modèle actuellement chargé :\n\n- **Taille de la galerie vectorielle** : 1663 œuvres répertoriées.\n- **Dimension latente** : 512 dimensions (es"
+    },
+    {
+      "id": "Q13",
+      "category": "Introspection modèle",
+      "prompt": "Peux-tu lister l'ensemble des 21 mouvements canoniques reconnus par le réseau ?",
+      "expected_call": "get_model_info",
+      "called_tools": [
+        "get_model_info"
+      ],
+      "called_calls": [
+        {
+          "tool": "get_model_info",
+          "args": {}
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 38280.3,
+      "summary": "Appels : [{'tool': 'get_model_info', 'args': {}}] | Champ 'classes' validé : True",
+      "llm_answer_preview": "Voici l'ensemble des **21 mouvements artistiques canoniques** reconnus par le modèle de classification :\n\n1. Art Abstrait & Géométrique  \n2. Art Conceptuel & Minimalisme  \n3. Art C"
+    },
+    {
+      "id": "Q14",
+      "category": "Enchaînement d'outils",
+      "prompt": "Analyse le style de 'starry.jpg', puis trouve-moi des toiles similaires d'un autre courant pictural.",
+      "expected_call": "predict_style -> find_cross_style_neighbors",
+      "called_tools": [
+        "predict_style",
+        "find_cross_style_neighbors"
+      ],
+      "called_calls": [
+        {
+          "tool": "predict_style",
+          "args": {
+            "image_path_or_id": "starry.jpg"
+          }
+        },
+        {
+          "tool": "find_cross_style_neighbors",
+          "args": {
+            "image_path_or_id": "starry.jpg",
+            "k": 5
+          }
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 98411.8,
+      "summary": "Appels : [{'tool': 'predict_style', 'args': {'image_path_or_id': 'starry.jpg'}}, {'tool': 'find_cross_style_neighbors', 'args': {'image_path_or_id': 'starry.jpg', 'k': 5}}]",
+      "llm_answer_preview": "Voici les résultats de l'analyse :\n\n## Analyse initiale de `starry.jpg`\n- **Style prédit** : Art Moderne (confiance: 30%)\n- **Top 5 des styles probables** : Art Moderne, Impression"
+    },
+    {
+      "id": "Q15",
+      "category": "Enchaînement d'outils",
+      "prompt": "Détermine si 'Ph 486##dgGigiJzXKyrxg' est correctement classifié, et propose 3 tableaux jumeaux.",
+      "expected_call": "predict_style -> find_similar_artworks",
+      "called_tools": [
+        "predict_style",
+        "find_similar_artworks"
+      ],
+      "called_calls": [
+        {
+          "tool": "predict_style",
+          "args": {
+            "image_path_or_id": "Ph 486##dgGigiJzXKyrxg"
+          }
+        },
+        {
+          "tool": "find_similar_artworks",
+          "args": {
+            "image_path_or_id": "Ph 486##dgGigiJzXKyrxg",
+            "k": 3
+          }
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 100746.7,
+      "summary": "Appels : [{'tool': 'predict_style', 'args': {'image_path_or_id': 'Ph 486##dgGigiJzXKyrxg'}}, {'tool': 'find_similar_artworks', 'args': {'image_path_or_id': 'Ph 486##dgGigiJzXKyrxg', 'k': 3}}]",
+      "llm_answer_preview": "Voici les **3 tableaux jumeaux** visuellement les plus proches de *Ph 486* par Clyfford Still, classés par similarité latente cosinus (de -1.0 à 1.0) :\n\n---\n\n### 🖼️ Tableau Jumeau "
+    },
+    {
+      "id": "Q16",
+      "category": "Enchaînement d'outils",
+      "prompt": "Donne-moi les caractéristiques du modèle puis effectue une prédiction sur 'starry.jpg'.",
+      "expected_call": "get_model_info -> predict_style",
+      "called_tools": [
+        "get_model_info",
+        "predict_style"
+      ],
+      "called_calls": [
+        {
+          "tool": "get_model_info",
+          "args": {}
+        },
+        {
+          "tool": "predict_style",
+          "args": {
+            "image_path_or_id": "starry.jpg"
+          }
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 63298.5,
+      "summary": "Appels : [{'tool': 'get_model_info', 'args': {}}, {'tool': 'predict_style', 'args': {'image_path_or_id': 'starry.jpg'}}]",
+      "llm_answer_preview": "## Caractéristiques du modèle (ArtClassifierTinyBased)\n\n**Architecture :** ConvNeXt-Tiny  \n**Espace latent :** 512 dimensions  \n**Dispositif :** CPU  \n**Classes de style :** 21 cat"
+    },
+    {
+      "id": "Q17",
+      "category": "Robustesse & Erreurs",
+      "prompt": "Prédit le style de l'image inexistante 'fichier_introuvable_xyz.png'.",
+      "expected_call": "predict_style",
+      "called_tools": [
+        "predict_style"
+      ],
+      "called_calls": [
+        {
+          "tool": "predict_style",
+          "args": {
+            "image_path_or_id": "fichier_introuvable_xyz.png"
+          }
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 33261.2,
+      "summary": "Appels : [{'tool': 'predict_style', 'args': {'image_path_or_id': 'fichier_introuvable_xyz.png'}}] | Erreur JSON retournée : True",
+      "llm_answer_preview": "L'image `fichier_introuvable_xyz.png` n'existe pas dans le système. L'outil a renvoyé une erreur indiquant que l'image est introuvable. \n\nPour analyser un style artistique, j'ai be"
+    },
+    {
+      "id": "Q18",
+      "category": "Robustesse & Erreurs",
+      "prompt": "Cherche les toiles similaires pour une image fantôme 'image_inexistante_99999.jpg'.",
+      "expected_call": "find_similar_artworks",
+      "called_tools": [],
+      "called_calls": [],
+      "tool_selection_ok": false,
+      "output_valid": false,
+      "status": "FAIL",
+      "duration_ms": 15159.3,
+      "summary": "Appels : [] | Erreur JSON retournée : False",
+      "llm_answer_preview": "Je ne peux pas rechercher de toiles similaires pour l'image `'image_inexistante_99999.jpg'` car il s'agit d'une **fichier inexistant** ou fictif. L'outil `find_similar_artworks` né"
+    },
+    {
+      "id": "Q19",
+      "category": "Robustesse & Erreurs",
+      "prompt": "Recherche les influences croisées d'un chemin erroné '/tmp/fake_canvas.jpg'.",
+      "expected_call": "find_cross_style_neighbors",
+      "called_tools": [
+        "find_cross_style_neighbors"
+      ],
+      "called_calls": [
+        {
+          "tool": "find_cross_style_neighbors",
+          "args": {
+            "image_path_or_id": "/tmp/fake_canvas.jpg",
+            "k": 5
+          }
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 29146.2,
+      "summary": "Appels : [{'tool': 'find_cross_style_neighbors', 'args': {'image_path_or_id': '/tmp/fake_canvas.jpg', 'k': 5}}] | Erreur JSON retournée : True",
+      "llm_answer_preview": "L'image `/tmp/fake_canvas.jpg` n'est pas accessible dans la galerie d'art. Pour identifier les influences croisées, j'ai besoin soit :\n\n1. D'un chemin vers une image valide (ex: `/"
+    },
+    {
+      "id": "Q20",
+      "category": "Robustesse & Erreurs",
+      "prompt": "Prédit le style d'une URL invalide 'https://invalid-domain-art-test.xyz/no_image.png'.",
+      "expected_call": "predict_style",
+      "called_tools": [
+        "predict_style"
+      ],
+      "called_calls": [
+        {
+          "tool": "predict_style",
+          "args": {
+            "image_path_or_id": "https://invalid-domain-art-test.xyz/no_image.png"
+          }
+        }
+      ],
+      "tool_selection_ok": true,
+      "output_valid": true,
+      "status": "PASS",
+      "duration_ms": 30105.4,
+      "summary": "Appels : [{'tool': 'predict_style', 'args': {'image_path_or_id': 'https://invalid-domain-art-test.xyz/no_image.png'}}] | Erreur JSON retournée : True",
+      "llm_answer_preview": "L'image spécifiée par l'URL `https://invalid-domain-art-test.xyz/no_image.png` n'a pas pu être trouvée. Cela indique que :\n\n1. L'adresse URL est invalide ou inaccessible (domaine i"
+    }
+  ]
+}
