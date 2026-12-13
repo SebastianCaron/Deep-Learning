@@ -1,0 +1,252 @@
+Bonjour,
+
+Voici les trois relectures anonymes de votre rendu intermédiaire, rédigées par d'autres groupes. Elles visent à vous aider à améliorer votre projet pour le rendu final. Vous pouvez poser vos questions en répondant à ce message (seuls les membres de votre groupe et les enseignants y ont accès).
+
+Entraînement	Évaluation du modèle	Serveur MCP et assistant
+Relecteur A	(3)	(2)	(2)
+Relecteur B	(3)	(2)	(2)
+Relecteur C	(3)	(2)	(2)
+Relecteur A
+Éléments présents dans le travail rendu (cochez uniquement ce que vous avez effectivement vérifié)
+
+Rapport au format PDF
+Code source
+Checkpoints des modèles entraînés
+Code source de l'entraînement
+Code source de l'évaluation
+Code source du serveur MCP
+Instructions d'installation
+L'entraînement est reproductible
+Les métriques peuvent être recalculées
+Méthodologie
+Y a-t-il une baseline ? : Oui
+
+Combien de modèles sont testés ? : 3
+
+L'accuracy est-elle rapportée ? : Oui
+
+La précision, le rappel ou le F1 sont-ils rapportés ? : Non
+
+L'AUC est-elle rapportée ? : Non
+
+L'AP ou le mAP est-il rapporté ? : Non
+
+Y a-t-il une séparation entre les ensembles d'entraînement, de validation et de test ? : Non
+
+Y a-t-il une ablation ? : Oui
+
+Une matrice de confusion est-elle présentée ? : Oui
+
+Y a-t-il une preuve que les résultats ne sont pas dus au surapprentissage (par exemple des courbes d'apprentissage, ou les performances sur l'entraînement et sur le test) ? : Non
+
+Y a-t-il une validation croisée (k-fold) ? : Oui
+
+Les hyperparamètres sont-ils justifiés ? : Oui
+
+Plusieurs valeurs d'hyperparamètres ont-elles été testées ? : Oui
+
+Y a-t-il une analyse qualitative (par exemple des exemples d'erreurs commentés) ? : Oui
+
+Entraînement du modèle
+La méthode d'entraînement est-elle pertinente ? — (3) Bien conçu et justifié.
+
+Justifiez votre note sur la méthode d'entraînement
+
+La méthode d'entraînement me semble bien adaptée au projet. Les principaux choix sont expliqués, notamment le learning rate, la taille des batches et les transformations des images. Le groupe utilise également l'early stopping pour limiter le surapprentissage et sauvegarde le meilleur modèle.
+
+Évaluation du modèle
+L'évaluation du modèle est-elle pertinente ? — (2) Évaluation pertinente.
+
+Justifiez votre note sur l'évaluation du modèle
+
+L'évaluation me semble pertinente. Le groupe compare trois modèles différents ainsi que plusieurs baselines. Les résultats sont présentés avec différentes métriques, notamment les accuracies Top-1 et Top-5, et plusieurs matrices de confusion. Une validation croisée et des tests d'ablation ont également été réalisés. Il manque cependant certaines métriques avancées citées dans le niveau 3 (AUC, AP ou mAP, Precision@k, etc.).
+
+Serveur MCP et assistant
+L'implémentation du serveur MCP et de l'assistant est-elle pertinente ? — (2) Intégration fonctionnelle.
+
+Justifiez votre note sur le serveur MCP et l'assistant
+
+Le serveur MCP semble bien développé et propose quatre outils différents, dont les fonctions sont expliquées dans le rapport et le README. Les instructions permettent également de le connecter à des assistants comme Claude Desktop ou Cursor. Cependant, le groupe ne précise pas vraiment quel LLM a été utilisé pour les tests et ne présente pas d'exemples montrant que l'assistant sait enchaîner plusieurs outils.
+
+Propositions d'amélioration pour le groupe évalué
+
+Le projet est globalement bien réalisé, avec plusieurs modèles comparés et des expérimentations assez complètes. Pour l'améliorer, il serait intéressant de mieux préciser la séparation entre les données d'entraînement, de validation et de test, ainsi que d'ajouter certaines métriques comme la précision, le rappel et le F1-score.
+
+Concernant le serveur MCP, les quatre outils sont bien présentés, mais il serait intéressant de montrer quelques exemples concrets d'utilisation avec un LLM, notamment une requête nécessitant l'enchaînement de deux outils. Préciser quel modèle de langage a été utilisé permettrait également de mieux comprendre cette partie du projet.
+
+Relecteur B
+Éléments présents dans le travail rendu (cochez uniquement ce que vous avez effectivement vérifié)
+
+Historique git
+Rapport au format PDF
+Code source
+Checkpoints des modèles entraînés
+Code source de l'entraînement
+Code source de l'évaluation
+Code source du serveur MCP
+Instructions d'installation
+L'entraînement est reproductible
+Les métriques peuvent être recalculées
+Méthodologie
+Y a-t-il une baseline ? : Oui
+
+Combien de modèles sont testés ? : 3
+
+L'accuracy est-elle rapportée ? : Oui
+
+La précision, le rappel ou le F1 sont-ils rapportés ? : Oui
+
+L'AUC est-elle rapportée ? : Non
+
+L'AP ou le mAP est-il rapporté ? : Non
+
+Y a-t-il une séparation entre les ensembles d'entraînement, de validation et de test ? : Oui
+
+Y a-t-il une ablation ? : Oui
+
+Une matrice de confusion est-elle présentée ? : Oui
+
+Y a-t-il une preuve que les résultats ne sont pas dus au surapprentissage (par exemple des courbes d'apprentissage, ou les performances sur l'entraînement et sur le test) ? : Oui
+
+Y a-t-il une validation croisée (k-fold) ? : Oui
+
+Les hyperparamètres sont-ils justifiés ? : Oui
+
+Plusieurs valeurs d'hyperparamètres ont-elles été testées ? : Oui
+
+Y a-t-il une analyse qualitative (par exemple des exemples d'erreurs commentés) ? : Oui
+
+Entraînement du modèle
+La méthode d'entraînement est-elle pertinente ? — (3) Bien conçu et justifié.
+
+Justifiez votre note sur la méthode d'entraînement
+
+L’entraînement est bien conçu, c'est un fine-tuning complet de ConvNeXt-Tiny pré-entraîné, il n'y a pas de bugs ni de fuites grave, et les résultats sont bon (83 % de Micro Top-1 sur 21 classes). La résolution de 288 est bien choisis considérant le sujet, et l'augmentation de données et très complète.
+Le sur-apprentissage est évité grâce à l'early stopping,et le modèle final n'est pas la dernière epoch, mais celui qui avait la meilleur perte.
+De plus, je peux ajouter que les résultats obtenus, quand comparés au baseline, sont bien meilleurs.
+
+Évaluation du modèle
+L'évaluation du modèle est-elle pertinente ? — (2) Évaluation pertinente.
+
+Justifiez votre note sur l'évaluation du modèle
+
+Les métriques sont adaptés, avec Micro top-1 mais aussi Macro top-1, et les baselines et les 3 modèles permettent de bonne comparaisons. De plus les résultats sont moyennés sur plusieurs répétitions et les matrices de confusions sont présentes et analysées.
+Cependant je n'ai vu ni AUC, ni mAP,et rien n'indique que le modèle n'as pas utilisé de raccourcis(pas de Grad-CAM).
+
+Serveur MCP et assistant
+L'implémentation du serveur MCP et de l'assistant est-elle pertinente ? — (2) Intégration fonctionnelle.
+
+Justifiez votre note sur le serveur MCP et l'assistant
+
+Il y a bien 4 outils qui semblent fonctionner sans bugs, dont la fonction et les arguments sont bien expliqués. La sortie est bien structurée, et l'entrée est flexible dans ce qu'elle accepte(resolve_image). Je n'ai pas trouvé de LLM précis(plusieurs sont cités), et je n'ai pas non plus trouver de prompts. Je n'ai pas non plus trouvé d'évaluation de l'assistant.
+
+Propositions d'amélioration pour le groupe évalué
+
+Ajouter AUC et mAP, de plus utiliser Grad-CAM pour montrer l'absence ou la présence de raccourcis. Choisir et utiliser un LLM précis, créer des prompts et une évaluation de l'assistant. Potentiellement s'assurer que 2 œuvres d'un même artiste ne soit pas à la fois dans train et dans test.
+
+Relecteur C
+Éléments présents dans le travail rendu (cochez uniquement ce que vous avez effectivement vérifié)
+
+Historique git
+Rapport au format PDF
+Code source
+Checkpoints des modèles entraînés
+Code source de l'entraînement
+Code source de l'évaluation
+Code source du serveur MCP
+Instructions d'installation
+Méthodologie
+Y a-t-il une baseline ? : Oui
+
+Combien de modèles sont testés ? : 3
+
+L'accuracy est-elle rapportée ? : Oui
+
+La précision, le rappel ou le F1 sont-ils rapportés ? : Oui
+
+L'AUC est-elle rapportée ? : Non
+
+L'AP ou le mAP est-il rapporté ? : Non
+
+Y a-t-il une séparation entre les ensembles d'entraînement, de validation et de test ? : Non
+
+Y a-t-il une ablation ? : Oui
+
+Une matrice de confusion est-elle présentée ? : Oui
+
+Y a-t-il une preuve que les résultats ne sont pas dus au surapprentissage (par exemple des courbes d'apprentissage, ou les performances sur l'entraînement et sur le test) ? : Oui
+
+Y a-t-il une validation croisée (k-fold) ? : Oui
+
+Les hyperparamètres sont-ils justifiés ? : Oui
+
+Plusieurs valeurs d'hyperparamètres ont-elles été testées ? : Oui
+
+Y a-t-il une analyse qualitative (par exemple des exemples d'erreurs commentés) ? : Non
+
+Entraînement du modèle
+La méthode d'entraînement est-elle pertinente ? — (3) Bien conçu et justifié.
+
+Justifiez votre note sur la méthode d'entraînement
+
+Nous trouvons la méthode d'entraînement pertinente et bien argumentée. Le groupe réalise un fine-tuning complet d'un ConvNeXt-Tiny pré-entraîné sur ImageNet (src/models/pretrained.py), avec des augmentations adaptées aux œuvres d'art et justifiées une par une dans le Tableau 2 (p. 4, src/loader.py). Le choix d'un batch de 16 est justifié par la contrainte mémoire du GPU (Tableau 2 et p. 8). Nous apprécions également la présence d'un early stopping sur la loss de validation (src/early_stopping.py), ainsi que la restauration du meilleur modèle plutôt que de celui de la dernière époque (src/trainer.py). Enfin, plusieurs configurations ont été comparées : 10 ou 20 époques, avec ou sans early stopping, avec deux runs pour chacune (src/measures.py).
+
+Nous relevons toutefois quelques points à améliorer. La loss utilisée est une CrossEntropy simple, sans pondération des classes, alors que le jeu de données est très déséquilibré : « Réalisme Social » représente à lui seul 48 % des images (Tableau 5, p. 7). L'écart entre la Micro Top-1 (81,6 %) et la Macro Top-1 (50,2 %) du modèle final (Tableau 5) montre que les classes rares restent mal apprises. Nous suggérons donc d'utiliser une CrossEntropy pondérée par l'inverse des fréquences des classes, ou la focal loss déjà envisagée pour la V2 (p. 9). Par ailleurs, le learning rate de 1e-4 n'est justifié que par la théorie (Tableau 2) : comparer quelques valeurs, par exemple 1e-3, 1e-4 et 1e-5, appuierait ce choix sur l'expérience.
+
+Nous notons aussi que le modèle est sélectionné uniquement sur l'ensemble de validation. Le code prévoit pourtant un découpage 80/10/10 et calcule un score sur l'ensemble de test (src/trainer.py, l. 207-230), mais ce résultat n'apparaît pas dans le rapport. Enfin, le checkpoint fourni (checkpoints/best_model.pth) correspond à l'époque 1 (76 % en Micro Top-1, 30 % en Macro Top-1) et non au modèle présenté dans le rapport. Nous recommandons de fournir le checkpoint du modèle final.
+
+En conclusion, nous avons attribué la note 3 plutôt que 2, car le modèle retenu n'est pas celui de la dernière époque et les principaux choix d'entraînement (augmentations, batch, early stopping) sont justifiés. Nous n'avons pas pour autant considéré la méthode comme irréprochable : la loss ne tient pas compte du déséquilibre des classes et le learning rate n'a pas été comparé à d'autres valeurs. Ce sont deux des critères de ce niveau.
+
+Évaluation du modèle
+L'évaluation du modèle est-elle pertinente ? — (2) Évaluation pertinente.
+
+Justifiez votre note sur l'évaluation du modèle
+
+Nous estimons que l'évaluation est pertinente. Le groupe utilise des métriques adaptées au déséquilibre des classes : la Micro Top-1, la Macro Top-1 (rappel moyen par classe) et le Top-5 (Tableau 3 p. 6, src/trainer.py l. 105-109). Nous apprécions la comparaison avec plusieurs niveaux de baselines (hasard, classe majoritaire, CNN entraîné from scratch et backbone gelé, Tableau 5 p. 7) et entre trois architectures. Les matrices de confusion sont commentées et comparées entre la taxonomie à 21 classes et celle à 117 classes (p. 4-5 et Annexe A). Le surapprentissage est repéré et commenté : la loss de validation remonte après les époques 5 à 7 (p. 6). Enfin, une validation croisée à 3 plis (Tableau 6) et une étude d'ablation (Tableau 7) complètent l'analyse.
+
+Nous relevons cependant que tous les résultats sont mesurés sur l'ensemble de validation, qui sert aussi à l'early stopping et au choix du modèle. De plus, le Tableau 3 rapporte le maximum de chaque métrique sur 20 époques, ce qui rend les scores optimistes. Le même modèle apparaît d'ailleurs avec trois scores différents : 83,26 % / 58,04 % (Tableau 3), 81,59 % / 50,18 % (Tableaux 5 et 7) et 81,20 % (matrice de confusion, p. 4). La validation croisée donne 80,44 % / 46,40 % (Tableau 6). Nous conseillons de rapporter comme résultat principal le score sur l'ensemble de test, que le code calcule déjà (src/trainer.py, l. 207-230).
+
+Nous suggérons également d'ajouter la précision, le rappel et le F1 par classe, ainsi qu'une analyse d'erreurs sur quelques œuvres mal classées. Au passage, la Macro Top-1 est un rappel moyen, et non une « macro-précision » comme l'indique le rapport (p. 7). La recherche par similarité du serveur MCP mériterait elle aussi d'être évaluée, par exemple avec une precision@k. Enfin, les résultats ne peuvent pas être reproduits à partir du dépôt. Les matrices de confusion et les courbes y figurent sous forme d'images (dossier rapports/), mais le code qui les a produites est absent, tout comme celui de la validation croisée, de l'ablation et de la baseline à backbone gelé. De plus, le checkpoint fourni n'est pas le modèle évalué.
+
+En conclusion, nous avons attribué la note 2. Nous avons écarté la note 1, car même sans résultat sur l'ensemble de test, les métriques sont adaptées au déséquilibre, des baselines existent, plusieurs modèles sont comparés et le surapprentissage est repéré et commenté. La note 3 n'est pas atteinte, car l'évaluation ne comporte ni métriques avancées (AUC, mAP, precision@k), ni analyse qualitative des erreurs, ni technique d'attribution comme Grad-CAM. Seule la matrice de confusion commentée est présente.
+
+Serveur MCP et assistant
+L'implémentation du serveur MCP et de l'assistant est-elle pertinente ? — (2) Intégration fonctionnelle.
+
+Justifiez votre note sur le serveur MCP et l'assistant
+
+Nous jugeons l'intégration MCP fonctionnelle et bien conçue. Le serveur expose quatre outils simples, avec un ou deux arguments chacun et des docstrings claires (src/serv_mcp/mcp_server.py, Tableau 1 p.3). L'architecture est propre : le modèle est chargé une seule fois (ModelEngine), la galerie d'embeddings est précalculée (build_index.py) et les entrées acceptent un chemin, une URL ou un identifiant. Nous avons testé le serveur avec Claude Desktop (Sonnet 5.5) sur six requêtes. Le bon outil est appelé dans cinq cas, avec les bons arguments, et l'enchaînement « prédire le style puis chercher des œuvres proches d'un autre mouvement » fonctionne. Une image inexistante renvoie une erreur propre sans hallucination, et les réponses restent fidèles aux sorties des outils.
+
+Nous avons cependant rencontré plusieurs problèmes. Le serveur plante à l'import sous Python 3.12 (TypeError, ligne 13 de mcp_model_interface.py), alors que le rapport indique « testé avec 3.12 / 3.14 ». Nous avons dû corriger cette ligne dans une copie du code pour mener nos tests ; remplacer l'annotation par _instance = None ou ajouter from __future__ import annotations suffirait. Les prédictions servies sont peu fiables : La Nuit étoilée, l'image du README, est classée « Street Art & Art Public » à 44 %, sans Post-Impressionnisme dans le top 5. Ce résultat s'explique par le checkpoint chargé, qui correspond à l'époque 1.
+
+Nous recommandons enfin de préciser le LLM utilisé et d'ajouter un prompt système. Lors de notre première requête, l'assistant n'a pas utilisé les outils et a cherché l'image dans son propre espace. Le rapport n'évalue pas non plus l'assistant. Un petit jeu d'une vingtaine de requêtes de test, avec l'outil attendu et le taux de bons appels, permettrait de mesurer la qualité de l'intégration.
+
+En conclusion, nous avons attribué la note 2. La note 1 ne correspond pas au projet : le serveur expose plus de trois outils, simples et bien décrits, et nos essais montrent que l'assistant les choisit correctement et sait les enchaîner. La note 3 suppose en revanche une évaluation systématique de l'assistant (jeu de requêtes de test, taux de bons appels, analyse des échecs) et une justification du choix du LLM, qui sont absentes du rapport.
+
+Propositions d'amélioration pour le groupe évalué
+
+Le projet est solide dans l'ensemble : le pipeline est bien structuré, les choix d'entraînement sont argumentés et le serveur MCP fonctionne avec un assistant capable d'enchaîner les outils. Nous proposons ci-dessous les améliorations qui nous semblent les plus utiles.
+
+Fiabilité des livrables :
+- Fournir le checkpoint du modèle final. Le fichier checkpoints/best_model.pth correspond à l'époque 1 (76 % en Micro Top-1, 30 % en Macro Top-1) et non au modèle présenté dans le rapport. Cela dégrade aussi les prédictions du serveur MCP : La Nuit étoilée est par exemple classée « Street Art & Art Public ».
+- Rendre le serveur compatible avec Python 3.12, comme l'annonce le rapport. L'annotation _instance: "ModelEngine" | None (mcp_model_interface.py, ligne 13) provoque une TypeError à l'import. Écrire _instance = None ou ajouter from __future__ import annotations suffit.
+- Mettre à jour measures.py (ligne 206) : depuis l'ajout de l'ensemble de test, le loader renvoie (train, val, test, classes, …), mais le script lit toujours raw_data[2] comme liste des classes. Il récupère donc le dataset de test et construit un modèle avec environ 1 660 sorties au lieu de 21. Utiliser raw_data[3] suffit.
+
+Évaluation :
+- Rapporter le score sur l'ensemble de test comme résultat principal. Le code le calcule déjà (trainer.py, l.207-230), mais il n'apparaît pas dans le rapport, où tous les scores sont mesurés sur la validation, qui sert aussi à l'early stopping et au choix du modèle.
+- Harmoniser les scores du modèle retenu, qui en a trois différents : 83,26 % / 58,04 % (Tableau 3), 81,59 % / 50,18 % (Tableaux 5 et 7) et 81,20 % (matrice de confusion). Le Tableau 3 donne le maximum de chaque métrique sur 20 époques et combine des valeurs issues de configurations différentes (la perte minimale vient de la configuration avec early stopping). Il serait plus juste de présenter les scores d'un seul modèle, celui qui est sauvegardé, et de préciser « Top-1 » dans les en-têtes.
+- Ajouter la précision, le rappel et le F1 par classe, et commenter quelques œuvres mal classées. Au passage, la Macro Top-1 est un rappel moyen et non une « macro-précision », comme l'écrit le rapport p. 7.
+- Évaluer la recherche par similarité du serveur MCP, par exemple avec une precision@k : un voisin est jugé pertinent s'il appartient au même mouvement.
+
+Entraînement :
+- Prendre en compte le déséquilibre des classes, puisque « Réalisme Social » représente 48 % des images : CrossEntropy pondérée par l'inverse des fréquences, focal loss (déjà envisagée pour la V2) ou échantillonnage équilibré. L'écart entre la Micro Top-1 (81,6 %) et la Macro Top-1 (50,2 %) montre qu'il y a là une vraie marge de progression.
+- Comparer quelques valeurs de learning rate (1e-3, 1e-4, 1e-5) pour appuyer le choix de 1e-4 par l'expérience, et pas seulement par la théorie.
+
+Reproductibilité :
+- Ajouter au dépôt le code qui a produit les résultats du rapport. Les matrices de confusion et les courbes y figurent sous forme d'images (dossier rapports/), mais aucun script ne les génère, et le code de la validation croisée, de l'ablation et de la baseline à backbone gelé est absent.
+- Fixer toutes les graines aléatoires (torch.manual_seed, en plus de random.seed déjà présent dans loader.py) et mettre à jour le rapport, qui décrit un découpage 80/20 (13 299 / 3 313 images) alors que le code fait désormais 80/10/10.
+
+Assistant :
+- Préciser le LLM utilisé pour les tests (le rapport cite seulement « Claude, Antigravity ou Gemini ») et ajouter un prompt système. Lors de nos essais, l'assistant n'a pas utilisé les outils pour une simple question sur une image et a d'abord cherché celle-ci dans son propre espace.
+- Constituer un jeu d'une vingtaine de requêtes de test avec l'outil attendu, puis rapporter le taux de bons appels et analyser les échecs.
+- Pour une image externe, find_cross_style_neighbors exclut le style prédit et non le style réel : signaler cette limite dans la réponse. Présenter aussi la similarité cosinus autrement qu'en pourcentage, pour qu'elle ne soit pas lue comme une probabilité.

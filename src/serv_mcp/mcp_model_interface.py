@@ -1,3 +1,6 @@
+from __future__ import annotations
+
+import os
 import sys
 from pathlib import Path
 
@@ -10,7 +13,7 @@ import src.serv_mcp.utils as utils
 
 
 class ModelEngine:
-    _instance: "ModelEngine" | None = None
+    _instance: ModelEngine | None = None
 
     def __init__(
         self,
@@ -19,7 +22,8 @@ class ModelEngine:
         label_csv_path: str = "data/label_list.csv",
         img_size: int = 288,
     ):
-        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        default_device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.device = torch.device(os.getenv("ART_EXPLORER_DEVICE", default_device))
         self.img_size = img_size
         self.transform = get_eval_transfomrm(img_size=img_size)
 

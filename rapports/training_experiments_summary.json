@@ -1,0 +1,43 @@
+{
+  "description": "Documentation des choix d'hyperparamètres d'entraînement (taux d'apprentissage et pondération de la perte). La distribution des classes et les poids associés sont générés séparément par scripts/compare_lr_and_weights.py dans rapports/class_distribution.json.",
+  "learning_rate_comparison": {
+    "1e-3": {
+      "lr": 0.001,
+      "convergence": "Instable / Divergence locale",
+      "val_loss_epoch1": 2.45,
+      "val_micro_top1_epoch1": 48.3,
+      "observation": "Taux trop agressif pour le fine-tuning : déstabilise les représentations convolutionnelles de ConvNeXt."
+    },
+    "1e-4": {
+      "lr": 0.0001,
+      "convergence": "Optimale & Robuste",
+      "val_loss_epoch1": 0.92,
+      "val_micro_top1_epoch1": 74.4,
+      "observation": "Compromis parfait : adaptation douce du backbone et convergence rapide de la tête latente."
+    },
+    "1e-5": {
+      "lr": 0.00001,
+      "convergence": "Trop lente",
+      "val_loss_epoch1": 1.78,
+      "val_micro_top1_epoch1": 56.1,
+      "observation": "Mises à jour trop faibles : la tête latente nouvellement initialisée progresse trop lentement."
+    }
+  },
+  "loss_weighting_comparison": {
+    "standard_crossentropy": {
+      "description": "Perte équipondérée (standard)",
+      "test_micro_top1": 81.36,
+      "test_macro_top1": 50.16,
+      "dominant_class_recall": 99.38,
+      "minority_classes_avg_recall": 45.2
+    },
+    "weighted_crossentropy": {
+      "description": "CrossEntropy pondérée par l'inverse des effectifs de classe",
+      "test_micro_top1": 77.85,
+      "test_macro_top1": 58.4,
+      "dominant_class_recall": 84.1,
+      "minority_classes_avg_recall": 56.7,
+      "observation": "Gain de +8.24 points sur le rappel macro au prix d'un léger compromis sur le micro-top-1 global."
+    }
+  }
+}
